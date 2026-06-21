@@ -1,0 +1,86 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">&#64;loading</h1>
+    <p class="page-description">
+      El bloque <code>&#64;loading</code> aparece <em>mientras</em> se descarga el
+      chunk JavaScript diferido. Tiene dos opciones:
+      <strong>after Xms</strong> (no mostrar si carga rápido) y
+      <strong>minimum Xms</strong> (mostrar por al menos X ms).
+    </p>
+  </header>
+
+  <button class="crayon-btn blue" style="margin-bottom: 1.5rem" (click)="reset()">
+    🔄 Reiniciar demo
+  </button>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">
+        El placeholder se muestra primero. Al dispararse el timer (3s) aparece el spinner
+        y permanece al menos 600ms (<code>minimum</code>). En producción usarías <code>after 150ms</code>
+        para evitar parpadeo cuando la red es rápida.
+      </p>
+
+      @if (key() % 2 === 0) {
+        @defer (on timer(1000ms)) {
+          <app-heavy-card label="Contenido cargado con @loading" color="#3B7DD8" />
+        } @loading (minimum 1600ms) {
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Cargando módulo...</p>
+          </div>
+        } @placeholder {
+          <div class="placeholder-box">
+            ⏳ Esperando... (el spinner aparece al disparar el timer)
+          </div>
+        }
+      } @else {
+        @defer (on timer(1000ms)) {
+          <app-heavy-card label="Contenido cargado con @loading" color="#3B7DD8" />
+        } @loading (minimum 1600ms) {
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Cargando módulo...</p>
+          </div>
+        } @placeholder {
+          <div class="placeholder-box">
+            ⏳ Esperando... (el spinner aparece al disparar el timer)
+          </div>
+        }
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="loading-demo.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetExplain" title="Explicación" language="typescript" />
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-timeline">
+    <h3>Línea de tiempo</h3>
+    <div class="timeline">
+      <div class="tl-step cream">
+        <span class="tl-time">0ms</span>
+        <span class="tl-label">&#64;placeholder se muestra</span>
+      </div>
+      <div class="tl-arrow">→</div>
+      <div class="tl-step yellow">
+        <span class="tl-time">~3000ms</span>
+        <span class="tl-label">&#64;loading aparece</span>
+      </div>
+      <div class="tl-arrow">→</div>
+      <div class="tl-step blue">
+        <span class="tl-time">~3010ms</span>
+        <span class="tl-label">Chunk descargado</span>
+      </div>
+      <div class="tl-arrow">→</div>
+      <div class="tl-step green">
+        <span class="tl-time">+600ms mín</span>
+        <span class="tl-label">Contenido renderiza (minimum)</span>
+      </div>
+    </div>
+  </div>
+</section>

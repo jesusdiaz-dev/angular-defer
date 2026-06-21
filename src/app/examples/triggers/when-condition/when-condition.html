@@ -1,0 +1,51 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Trigger: <span class="trigger-name">when</span></h1>
+    <p class="page-description">
+      Carga el bloque cuando una <strong>expresión booleana</strong> se vuelve
+      <code>true</code>. A diferencia de <code>&#64;if</code>, el componente no
+      se destruye si la condición vuelve a ser <code>false</code>.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">Escribe al menos 3 caracteres para activar la carga.</p>
+
+      <div class="input-group">
+        <label class="input-label">Tu nombre:</label>
+        <input
+          type="text"
+          class="crayon-input"
+          (input)="onInput($event)"
+          placeholder="Escribe mínimo 3 caracteres..."
+        />
+      </div>
+
+      <div class="condition-status">
+        Estado:
+        @if (isReady()) {
+          <span class="status-badge loaded">✅ Condición true → cargando</span>
+        } @else {
+          <span class="status-badge waiting">⏳ Condición false ({{ userName().length }}/3 chars)</span>
+        }
+      </div>
+
+      @defer (when isReady()) {
+        <app-condition-content [name]="userName()" />
+      } @placeholder {
+        <div class="placeholder-box">
+          Escribe al menos 3 caracteres...
+        </div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="when-condition.ts + .html" language="typescript" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetDetail" title="when vs @if" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

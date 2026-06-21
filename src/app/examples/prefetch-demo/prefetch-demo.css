@@ -1,0 +1,8 @@
+.trigger-name { color: var(--crayon-blue); background: #eef5ff; padding: 0 0.3rem; border-radius: 3px; }
+.demo-hint { font-size: 0.9rem; color: #666; margin-bottom: 1rem; font-style: italic; line-height: 1.8; }
+
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}

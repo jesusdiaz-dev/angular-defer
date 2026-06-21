@@ -1,0 +1,35 @@
+<section class="home-page">
+  <div class="home-hero">
+    <h1 class="home-title">Guía interactiva de <span class="highlight">&#64;defer</span> en Angular</h1>
+    <p class="home-subtitle">
+      Aprende cada concepto de carga diferida con demos en vivo, código real
+      y comparaciones de errores comunes.
+    </p>
+    <div class="home-tags">
+      <span class="tag">Angular 17+</span>
+      <span class="tag">Standalone</span>
+      <span class="tag">Signals</span>
+      <span class="tag">Lazy Loading</span>
+    </div>
+  </div>
+
+  <div class="home-grid">
+    @for (s of sections; track s.route) {
+      <a [routerLink]="s.route" class="concept-card card">
+        <span class="concept-icon">{{ s.icon }}</span>
+        <h3 class="concept-title">{{ s.title }}</h3>
+        <p class="concept-desc">{{ s.desc }}</p>
+        <span class="concept-arrow">→</span>
+      </a>
+    }
+  </div>
+
+  <div class="home-footer">
+    <p>
+      ¿Qué es <strong>&#64;defer</strong>? Es el mecanismo de Angular para cargar
+      partes de la UI de forma <em>diferida</em> — los componentes dentro del bloque
+      se separan en chunks JavaScript independientes que solo se descargan cuando
+      se cumple un trigger.
+    </p>
+  </div>
+</section>

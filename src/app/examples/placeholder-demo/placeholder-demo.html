@@ -1,0 +1,72 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">&#64;placeholder</h1>
+    <p class="page-description">
+      El bloque <code>&#64;placeholder</code> se muestra <em>mientras</em> el contenido
+      diferido espera ser cargado. La opción <strong>minimum</strong> garantiza
+      que se muestre por al menos X milisegundos — evita parpadeos en conexiones rápidas.
+    </p>
+  </header>
+
+  <button class="crayon-btn blue" style="margin-bottom: 1.5rem" (click)="reset()">
+    🔄 Reiniciar demos
+  </button>
+
+  <!-- SIN minimum -->
+  <h3 class="section-label">Sin <code>minimum</code></h3>
+  <div class="example-grid" style="margin-bottom: 2rem">
+    <div class="demo-panel card">
+      <h2>Demo (sin minimum)</h2>
+      @if (key() % 2 === 0) {
+        @defer () {
+          <app-heavy-card label="Sin minimum — puede parpadear" color="#E05540" />
+        } @placeholder {
+          <div class="placeholder-box">⏳ Placeholder sin minimum...</div>
+        }
+      } @else {
+        @defer (  ) {
+          <app-heavy-card label="Sin minimum — puede parpadear" color="#E05540" />
+        } @placeholder {
+          <div class="placeholder-box">⏳ Placeholder sin minimum...</div>
+        }
+      }
+      <div class="warning-box" style="margin-top: 0.75rem">
+        ⚠️ En conexiones rápidas, el placeholder puede aparecer menos de 50ms — ¡imperceptible o molesto!
+      </div>
+    </div>
+    <app-code-block [code]="snippetBasic" title="Sin minimum" language="html" />
+  </div>
+
+  <!-- CON minimum -->
+  <h3 class="section-label">Con <code>minimum 1000ms</code></h3>
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo (con minimum)</h2>
+      @if (key() % 2 === 0) {
+        @defer () {
+          <app-heavy-card label="Con minimum — transición suave" color="#4BAE74" />
+        } @placeholder (minimum 1000ms) {
+          <div class="shimmer-placeholder">
+            <div class="shimmer-line"></div>
+            <div class="shimmer-line short"></div>
+            <div class="shimmer-line"></div>
+          </div>
+        }
+      } @else {
+        @defer () {
+          <app-heavy-card label="Con minimum — transición suave" color="#4BAE74" />
+        } @placeholder (minimum 1000ms) {
+          <div class="shimmer-placeholder">
+            <div class="shimmer-line"></div>
+            <div class="shimmer-line short"></div>
+            <div class="shimmer-line"></div>
+          </div>
+        }
+      }
+      <div class="info-box" style="margin-top: 0.75rem">
+        ✅ El shimmer se muestra por lo menos 1 segundo — la transición se siente fluida.
+      </div>
+    </div>
+    <app-code-block [code]="snippetMinimum" title="Con minimum 1000ms" language="html" />
+  </div>
+</section>

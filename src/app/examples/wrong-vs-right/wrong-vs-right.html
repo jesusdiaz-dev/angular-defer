@@ -1,0 +1,30 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">⚠️ Errores comunes con &#64;defer</h1>
+    <p class="page-description">
+      Los 6 malentendidos más frecuentes al usar <code>&#64;defer</code>, con la
+      forma incorrecta y la correcta lado a lado.
+    </p>
+  </header>
+
+  @for (m of mistakes; track m.id) {
+    <div class="mistake-block">
+      <h3 class="mistake-title">{{ m.id }}. {{ m.title }}</h3>
+
+      <div class="wvr-grid">
+        <div class="card wrong-card">
+          <div class="wvr-card-header">❌ Incorrecto</div>
+          <app-code-block [code]="m.wrong" title="" language="html" />
+        </div>
+        <div class="card right-card">
+          <div class="wvr-card-header">✅ Correcto</div>
+          <app-code-block [code]="m.right" title="" language="html" />
+        </div>
+      </div>
+
+      <div class="mistake-explanation">
+        💡 {{ m.explanation }}
+      </div>
+    </div>
+  }
+</section>

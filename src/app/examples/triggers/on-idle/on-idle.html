@@ -1,0 +1,32 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Trigger: <span class="trigger-name">on idle</span></h1>
+    <p class="page-description">
+      Carga el bloque diferido cuando el navegador no tiene tareas pendientes.
+      Es el trigger <strong>por defecto</strong> — si escribes <code>&#64;defer</code>
+      sin ningún trigger, Angular usa <code>on idle</code> implícitamente.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">El componente aparecerá automáticamente cuando el navegador esté en reposo.</p>
+
+      @defer (on idle) {
+        <app-idle-content />
+      } @placeholder {
+        <div class="placeholder-box">
+          😴 Esperando que el navegador esté inactivo...
+        </div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="on-idle.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetDetail" title="Cómo funciona" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

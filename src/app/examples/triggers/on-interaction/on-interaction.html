@@ -1,0 +1,36 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Trigger: <span class="trigger-name">on interaction</span></h1>
+    <p class="page-description">
+      Carga el bloque cuando el usuario hace <strong>click</strong> o
+      <strong>enfoca</strong> (Tab) un elemento. Perfecto para menús,
+      modales o tooltips que solo se usan si el usuario los activa.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">Haz click en el botón o presiónalo con Tab.</p>
+
+      <button #interactionBtn class="crayon-btn blue" style="margin-bottom: 1rem">
+        👆 Click o Tab aquí para cargar
+      </button>
+
+      @defer (on interaction(interactionBtn)) {
+        <app-interaction-content />
+      } @placeholder {
+        <div class="placeholder-box">
+          Presiona el botón de arriba...
+        </div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="on-interaction.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetDetail" title="Detalles" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

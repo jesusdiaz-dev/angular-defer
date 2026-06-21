@@ -1,0 +1,38 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Trigger: <span class="trigger-name">on viewport</span></h1>
+    <p class="page-description">
+      Carga el bloque cuando un elemento <strong>centinela</strong> entra en el viewport.
+      Usa <code>IntersectionObserver</code> internamente. Ideal para contenido
+      que está debajo del fold.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">👇 Desplázate hacia abajo hasta ver el elemento azul.</p>
+
+      <div class="scroll-spacer">↕ Desplázate hacia abajo...</div>
+
+      <div #sentinel class="scroll-sentinel">
+        👁️ Cuando este elemento sea visible, el componente carga
+      </div>
+
+      @defer (on viewport(sentinel)) {
+        <app-viewport-content />
+      } @placeholder {
+        <div class="placeholder-box">
+          Fuera de pantalla — aún no cargado
+        </div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="on-viewport.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetDetail" title="Notas importantes" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

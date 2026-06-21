@@ -1,0 +1,18 @@
+<div class="heavy-content">
+  <div class="hc-header">
+    <span class="hc-icon">⚡</span>
+    <div>
+      <h3>Componente diferido cargado</h3>
+      <p class="hc-time">A las {{ loadedAt }} <span class="status-badge loaded">✓ Cargado</span></p>
+    </div>
+  </div>
+  <ul class="hc-steps">
+    @for (item of items; track item) {
+      <li>✅ {{ item }}</li>
+    }
+  </ul>
+  <div class="hc-note">
+    Este componente existe en un <strong>chunk JS separado</strong> — no estaba
+    en el bundle inicial de la app.
+  </div>
+</div>

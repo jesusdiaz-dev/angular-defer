@@ -1,0 +1,69 @@
+.demo-hint {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+code {
+  font-family: 'Courier New', monospace;
+  background: #f0f0f0;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.loading-timeline {
+  margin-top: 2rem;
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.loading-timeline h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tl-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.85rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  min-width: 110px;
+  text-align: center;
+}
+
+.tl-step.cream  { background: var(--cream); }
+.tl-step.yellow { background: var(--crayon-yellow); }
+.tl-step.blue   { background: var(--crayon-blue); color: #fff; }
+.tl-step.green  { background: var(--crayon-green); color: #fff; }
+
+.tl-time {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.tl-label {
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.tl-arrow {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+}

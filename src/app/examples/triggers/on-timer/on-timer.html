@@ -1,0 +1,35 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Trigger: <span class="trigger-name">on timer</span></h1>
+    <p class="page-description">
+      Carga el bloque después de un tiempo especificado en milisegundos (o segundos).
+      Ideal para banners de cookies, chats de soporte o notificaciones que aparecen
+      después de un rato.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">La barra de progreso cuenta 5 segundos. El componente carga al final.</p>
+
+      @defer (on timer(5000ms)) {
+        <app-timer-content />
+      } @placeholder {
+        <div class="countdown-placeholder">
+          <p class="countdown-label">⏰ Cargando en 5 segundos...</p>
+          <div class="countdown-track">
+            <div class="countdown-bar"></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="on-timer.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetDetail" title="Unidades y casos de uso" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

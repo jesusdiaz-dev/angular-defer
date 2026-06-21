@@ -1,0 +1,35 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Trigger: <span class="trigger-name">on hover</span></h1>
+    <p class="page-description">
+      Carga el bloque cuando el cursor entra en un elemento (<code>mouseenter</code>).
+      Ideal para previsualizaciones, dropdowns y tarjetas con información extra.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">Mueve el cursor sobre la zona amarilla.</p>
+
+      <div #hoverZone class="hover-zone">
+        🖱️ Pasa el cursor aquí para cargar el componente
+      </div>
+
+      @defer (on hover(hoverZone)) {
+        <app-hover-content />
+      } @placeholder {
+        <div class="placeholder-box">
+          Mueve el cursor sobre la zona amarilla...
+        </div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="on-hover.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetDetail" title="Detalles" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

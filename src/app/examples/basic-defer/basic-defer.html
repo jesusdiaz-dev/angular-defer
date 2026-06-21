@@ -1,0 +1,47 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">&#64;defer básico</h1>
+    <p class="page-description">
+      El bloque <code>&#64;defer</code> más simple posible. Sin trigger explícito,
+      Angular usa <strong>on idle</strong> por defecto: carga el componente cuando
+      el navegador no tiene tareas pendientes.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <!-- DEMO -->
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">El componente aparecerá en unos segundos (on idle).</p>
+
+      @defer {
+        <app-heavy-content />
+      } @placeholder {
+        <div class="placeholder-box">
+          ⏳ Esperando que el navegador esté inactivo...
+        </div>
+      }
+    </div>
+
+    <!-- CÓDIGO -->
+    <div class="code-panel">
+      <app-code-block
+        [code]="snippet"
+        title="basic-defer.html"
+        language="html"
+      />
+      <div style="margin-top: 1rem">
+        <app-code-block
+          [code]="snippetExplain"
+          title="basic-defer.ts"
+          language="typescript"
+        />
+      </div>
+      <div class="info-box" style="margin-top: 1rem">
+        💡 <strong>Clave:</strong> listar el componente en <code>imports[]</code>
+        es suficiente — el compilador de Angular lo separa automáticamente en
+        un chunk cuando detecta que solo se usa dentro de <code>&#64;defer</code>.
+      </div>
+    </div>
+  </div>
+</section>

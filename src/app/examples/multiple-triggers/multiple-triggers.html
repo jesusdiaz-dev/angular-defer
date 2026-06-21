@@ -1,0 +1,52 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Múltiples <span class="trigger-name">triggers</span></h1>
+    <p class="page-description">
+      Un bloque <code>&#64;defer</code> puede tener múltiples triggers separados por
+      punto y coma (<code>;</code>). Los triggers de <strong>render</strong> actúan
+      como OR — el primero que se cumpla gana. El trigger de <strong>prefetch</strong>
+      es independiente del render.
+    </p>
+  </header>
+
+  <!-- DEMO: viewport + prefetch idle -->
+  <h3 class="section-label">Demo: <code>on viewport</code> + <code>prefetch on idle</code></h3>
+  <div class="example-grid" style="margin-bottom: 2.5rem">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">
+        El JS se pre-descarga cuando el navegador está en reposo.
+        Al desplazarte hasta el centinela, el componente renderiza.
+      </p>
+      <div class="scroll-spacer">↕ Desplázate hacia abajo...</div>
+      <div #sentinel class="scroll-sentinel">
+        👁️ Cuando llegues aquí, el componente cargará
+      </div>
+      @defer (on viewport(sentinel); prefetch on idle) {
+        <app-multi-content />
+      } @placeholder {
+        <div class="placeholder-box">
+          Desplázate hasta el centinela azul...
+        </div>
+      }
+    </div>
+    <app-code-block [code]="snippetViewportIdle" title="viewport + prefetch idle" language="html" />
+  </div>
+
+  <!-- EJEMPLOS DE CÓDIGO: múltiples render triggers -->
+  <h3 class="section-label">Múltiples triggers de <em>render</em> (OR lógico)</h3>
+  <div class="example-grid" style="margin-bottom: 2.5rem">
+    <div class="info-box" style="height: fit-content">
+      <strong>Regla:</strong> cuando hay varios triggers de render, el primero que
+      se cumpla dispara la carga. Los demás se ignoran una vez el bloque está cargado.
+      <br><br>
+      Ejemplo: <code>on idle; on timer(3000ms)</code> carga cuando el navegador esté
+      inactivo, <em>o</em> a los 3 segundos, lo que ocurra primero.
+    </div>
+    <app-code-block [code]="snippetMultiRender" title="Múltiples triggers de render" language="html" />
+  </div>
+
+  <!-- SINTAXIS COMPLETA -->
+  <h3 class="section-label">Sintaxis completa</h3>
+  <app-code-block [code]="snippetSyntax" title="Reglas de sintaxis" language="html" />
+</section>

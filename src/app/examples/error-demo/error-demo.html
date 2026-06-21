@@ -1,0 +1,45 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">&#64;error</h1>
+    <p class="page-description">
+      El bloque <code>&#64;error</code> se muestra si la carga diferida falla.
+      Captura errores de red (chunk no descargable) y errores en
+      <code>constructor()</code> / <code>ngOnInit()</code> del componente diferido.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">
+        <code>ErrorContent</code> lanza un error en el <code>constructor()</code>.
+        Angular lo captura y muestra el bloque <code>&#64;error</code>.
+      </p>
+
+      @defer (on immediate) {
+        <app-error-content />
+      } @error {
+        <div class="error-display">
+          <div class="error-icon">💥</div>
+          <h3>¡El bloque &#64;error fue activado!</h3>
+          <p>
+            El componente <code>ErrorContent</code> lanzó un error en el
+            <code>constructor()</code> y Angular lo capturó aquí.
+          </p>
+          <div class="error-code">
+            <strong>Error:</strong> ¡Error simulado! El componente falló al inicializarse.
+          </div>
+        </div>
+      } @placeholder {
+        <div class="placeholder-box">Iniciando carga inmediata...</div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="error-demo.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetScope" title="Alcance de @error" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

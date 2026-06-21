@@ -1,0 +1,37 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">Trigger: <span class="trigger-name">on immediate</span></h1>
+    <p class="page-description">
+      Inicia la descarga del chunk <strong>de inmediato</strong> al renderizar el padre.
+      A diferencia de una importación normal, el componente sigue en un
+      <strong>bundle separado</strong> — el inicial es más pequeño.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">La carga empieza al entrar a esta página. El spinner puede aparecer brevemente.</p>
+
+      @defer (on immediate) {
+        <app-immediate-content />
+      } @loading (after 0ms; minimum 300ms) {
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Descargando chunk...</p>
+        </div>
+      } @placeholder {
+        <div class="placeholder-box">
+          ⚡ Iniciando descarga inmediata...
+        </div>
+      }
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="on-immediate.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetComparison" title="vs importación normal" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

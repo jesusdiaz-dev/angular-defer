@@ -1,0 +1,51 @@
+<section class="example-page">
+  <header class="example-header">
+    <h1 class="page-title">&#64;defer con <span class="trigger-name">prefetch</span></h1>
+    <p class="page-description">
+      <strong>prefetch</strong> descarga el chunk JavaScript <em>antes</em> de que
+      el trigger de render se active. Cuando el usuario finalmente activa el render,
+      el componente aparece <strong>instantáneamente</strong> porque ya estaba descargado.
+    </p>
+  </header>
+
+  <div class="example-grid">
+    <div class="demo-panel card">
+      <h2>Demo en vivo</h2>
+      <p class="demo-hint">
+        1️⃣ Pasa el cursor sobre la zona amarilla (pre-descarga el JS)<br>
+        2️⃣ Luego haz click en el botón (renderiza instantáneamente)
+      </p>
+
+      <div #hoverZone class="hover-zone" style="margin-bottom: 1rem">
+        ⬇️ Paso 1: Pasa el cursor aquí → prefetch
+      </div>
+
+      <div class="btn-row">
+        <button class="crayon-btn green" (click)="show()">
+          ✅ Paso 2: Mostrar contenido
+        </button>
+        <button class="crayon-btn" (click)="reset()">
+          🔄 Reiniciar
+        </button>
+      </div>
+
+      <div style="margin-top: 1rem">
+        @defer (when showContent(); prefetch on hover(hoverZone)) {
+          <app-prefetch-content />
+        } @placeholder {
+          <div class="placeholder-box">
+            El chunk se pre-descarga al hacer hover;
+            aparece al hacer click en el botón verde.
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="code-panel">
+      <app-code-block [code]="snippet" title="prefetch-demo.html" language="html" />
+      <div style="margin-top: 1rem">
+        <app-code-block [code]="snippetDetail" title="Cómo funciona" language="typescript" />
+      </div>
+    </div>
+  </div>
+</section>

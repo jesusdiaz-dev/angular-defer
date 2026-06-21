@@ -1,0 +1,16 @@
+<div class="heavy-card">
+  <div class="heavy-card-icon">⚡</div>
+  <h3 class="heavy-card-label">{{ label }}</h3>
+  <p class="heavy-card-desc">Este componente fue cargado de forma diferida.</p>
+  <p class="heavy-card-time">
+    Cargado a las: <strong>{{ loadedAt }}</strong>
+    <span class="status-badge loaded">✓ Listo</span>
+  </p>
+  <div class="heavy-card-bars">
+    @for (w of bars; track w) {
+      <div class="bar-track">
+        <div class="bar-fill" [style.width.%]="w" [style.background]="color"></div>
+      </div>
+    }
+  </div>
+</div>
